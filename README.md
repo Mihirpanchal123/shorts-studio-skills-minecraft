@@ -126,7 +126,7 @@ Nobody has rendered a full short on Linux yet, so treat this as a starting point
 | `PYTHON` | Optional Python executable called by Node QA/render scripts (defaults to `python` on Windows, `python3` on macOS/Linux). |
 | `ELEVENLABS_API_KEY` | Optional AI voice (`templates/scripts/eleven_voice.py`). Put it in your project's `.env`; never commit it. |
 | `GOLD_REGISTRY` | Optional registry file for `minecraft-shorts/scripts/gold_check.py` (defaults to `./gold/published.json`). |
-| `MCBOT_DIR` | In the `minecraft-shorts` in-game mode docs, the folder of your own bot + server + Flashback toolkit (not in this repo). |
+| `MCBOT_DIR` | In the `minecraft-shorts` in-game mode docs, the folder of your own bot + server + Flashback toolkit (not in this repo; build guide: [`docs/mcbot-setup.md`](docs/mcbot-setup.md)). |
 | `HF_CACHE_DIR` | Optional cache folder for the faster-whisper model used for word timings. |
 | `<ASSETS_DIR>` | In the docs, the folder where you keep your own asset kits (for example [Kenney](https://kenney.nl/) CC0 models). |
 
