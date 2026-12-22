@@ -7,7 +7,7 @@ description: Make a ~55-70 s vertical cartoon story short ("2D characters in a 3
 
 Proven example: **The Bridge That Fell for a Song** — an original 67 s short about the 1831 Broughton bridge
 and 74 soldiers marching in step.
-- Code: `src/videos/bridge/` of the Remotion project (composition `BridgeShort`, 1080x1920, 30 fps).
+- Code: `templates/bridge/` inside this skill (composition `BridgeShort`, 1080x1920, 30 fps).
 - Style research: `references/`.
 
 The style reference is a channel studied privately. **Never upload, publish or send those videos.**

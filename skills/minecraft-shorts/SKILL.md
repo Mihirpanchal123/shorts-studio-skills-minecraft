@@ -1,6 +1,6 @@
 ---
 name: minecraft-shorts
-description: Write ~30-60 s Minecraft short scripts (narration EN + ID, fact check, in-game test list, footage prep) with three proven formulas - "What happens if...?" rule-collision test, Formula C "How you built X" evolution ladder (ends "Congratulations, you have built a ___"), and the "How to stop X" defense cascade. Script-only by default (the user records and voices); optional in-game mode where Claude records the footage itself (bot + ServerReplay + Flashback). Use when the user asks for a Minecraft short/idea/script, "formula minecraft", "what happens if minecraft", "formula trident", "formula C minecraft", "how you invented minecraft", "minecraft ladder", "how to stop X minecraft", or asks Claude to make the in-game footage ("mode in-game", "render pakai flashback").
+description: Write ~30-60 s Minecraft short scripts (narration EN + ID, fact check, in-game test list, footage prep) with five formats including explainers and mod reviews - "What happens if...?" rule-collision test, Formula C "How you built X" evolution ladder (ends "Congratulations, you have built a ___"), and the "How to stop X" defense cascade. Script-only by default (the user records and voices); optional in-game mode where Claude records the footage itself (bot + ServerReplay + Flashback). Use when the user asks for a Minecraft short/idea/script, "formula minecraft", "what happens if minecraft", "formula trident", "formula C minecraft", "how you invented minecraft", "minecraft ladder", "how to stop X minecraft", or asks Claude to make the in-game footage ("mode in-game", "render pakai flashback").
 ---
 
 # Minecraft shorts
@@ -11,8 +11,10 @@ description: Write ~30-60 s Minecraft short scripts (narration EN + ID, fact che
 | **What-if** (rule-collision test) | one surprising game behaviour you can test in an hour | `references/formula-what-if.md` |
 | **Ladder** (Formula C "How you built X") | a known build that can be shown growing in 4-6 stages | `references/formula-ladder.md` |
 | **Stop-X** (defense cascade, a ladder variant) | a real-world threat, each fix causes the next problem, the threat ends up helping | `references/formula-stop-x.md` |
+| **Explainer** | show one mechanic step by step | `references/formula-explainer.md` |
+| **Mod review** | compare a mod to vanilla or test a rule collision | `references/formula-mod-review.md` |
 
-If unsure, offer one idea of each.
+If unsure, offer one idea of each. For an explainer or mod review, use the selected format’s checklist in the review step.
 
 | Mode | Who makes the picture | Camera | Output |
 |---|---|---|---|

@@ -1,10 +1,10 @@
-# Claude Shorts Skills
+# Shorts Studio Skills
 
 **English** · [Bahasa Indonesia](README.id.md)
 
-[![check](https://github.com/fahniazz/claude-shorts-skills/actions/workflows/check.yml/badge.svg)](https://github.com/fahniazz/claude-shorts-skills/actions/workflows/check.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE) [![GitHub stars](https://img.shields.io/github/stars/fahniazz/claude-shorts-skills?style=social)](https://github.com/fahniazz/claude-shorts-skills/stargazers)
+[![check](https://github.com/fahniazz/shorts-studio-skills/actions/workflows/check.yml/badge.svg)](https://github.com/fahniazz/shorts-studio-skills/actions/workflows/check.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE) [![GitHub stars](https://img.shields.io/github/stars/fahniazz/shorts-studio-skills?style=social)](https://github.com/fahniazz/shorts-studio-skills/stargazers)
 
-Four [Claude Code](https://claude.com/claude-code) skills for making vertical short videos (YouTube Shorts, TikTok, Reels) on your own PC: animated 3D story shorts, word-synced captions, Minecraft short scripts, and code-driven Minecraft story videos. The repo also includes the [Minecraft render engine](engines/minecraft) those videos use. No AI video generator: the picture is rendered with three.js inside [Remotion](https://www.remotion.dev/).
+Four agent skills for Claude Code, OpenAI Codex and Google Gemini CLI. Create vertical short videos (YouTube Shorts, TikTok, Reels) on your own PC: animated 3D story shorts, word-synced captions, Minecraft short scripts, and code-driven Minecraft story videos. The repo also includes the [Minecraft render engine](engines/minecraft) those videos use. No AI video generator: the picture is rendered with three.js inside [Remotion](https://www.remotion.dev/).
 
 ## Made with these skills
 
@@ -50,7 +50,7 @@ Every frame is rendered on a home PC with three.js inside Remotion; no AI video 
 |---|---|
 | [`cartoon-3d-short`](skills/cartoon-3d-short) | 55-70 s vertical cartoon story shorts: 2D characters in a 3D world. Script formulas, voice-over, shot plan, camera, acting presets, sound mix, QA review agents and the final render. Looks: painted, PBR, paper diorama, Minecraft voxel. |
 | [`captions`](skills/captions) | Word-synced captions as a separate green-screen (and optional ProRes 4444 alpha) clip for After Effects, timed to the narration and kept clear of the Shorts UI. |
-| [`minecraft-shorts`](skills/minecraft-shorts) | Minecraft short scripts in English and Indonesian with three formulas ("What happens if...?", the "how you built X" evolution ladder and the "how to stop X" defense cascade): idea scout and script critic agents, a fact check with Google Gemini, an in-game test list, a Replay Mod shot list and a 7-day performance loop. Optional in-game mode (Claude records the footage with a bot and Flashback) needs a separate toolkit that is not in this repo. |
+| [`minecraft-shorts`](skills/minecraft-shorts) | Minecraft short scripts in English and Indonesian with five formats ("What happens if...?", the "how you built X" evolution ladder the "how to stop X" defense cascade, mechanics explainers and mod reviews): idea scout and script critic agents, a fact check with Google Gemini, an in-game test list, a Replay Mod shot list and a 7-day performance loop. Optional in-game mode (Claude records the footage with a bot and Flashback) needs a separate toolkit that is not in this repo. |
 | [`minecraft-story`](skills/minecraft-story) | 2:15 "In this world / In this town" Minecraft story videos, built code-first: formula analysis, script and originality check, then one of two render paths. Default path (R): the whole video renders in Remotion with the [Minecraft engine](engines/minecraft), so no game runs: VO lock, a one-world shotlist, parallel build agents, per-section keying with a numeric staging gate, review, sound, 2K 60 fps. Optional path (P1): takes in the game over RCON + Scarpet, recorded with ReplayMod, with per-agent file ownership enforced by a `PreToolUse` hook. Docs are in Indonesian. |
 
 ## Minecraft engine
@@ -59,7 +59,21 @@ Every frame is rendered on a home PC with three.js inside Remotion; no AI video 
 
 **It ships without any Minecraft textures.** You extract them from your own copy of Minecraft Java Edition (`python -I tools/mc_extract.py --jar <your .jar>`), and they stay on your PC. Quick start and requirements are in [its README](engines/minecraft/README.md).
 
-## Install
+## Quick install
+
+Install Git and Node.js 20+ first. Run these commands for Codex and Gemini CLI.
+
+```sh
+git clone https://github.com/fahniazz/shorts-studio-skills.git
+cd shorts-studio-skills
+node install.mjs shared
+```
+
+Use `shared` for [Codex](https://developers.openai.com/codex/skills/) and [Gemini CLI](https://geminicli.com/docs/cli/skills/) together (`~/.agents/skills`), or run `node install.mjs claude` for [Claude Code](https://code.claude.com/docs/en/skills) (`~/.claude/skills`). The installer stops before copying if a target already exists. Back up and move existing copies first, including any duplicate skills in other search paths.
+
+Start a new session and ask *“Use minecraft-shorts to outline a 30-second redstone explainer. Script only.”* Check that it reads the skill. Video production also needs the tools listed below. The installer copies skills only. Claude-specific agents and hooks require separate setup. For Codex and Gemini CLI, use the role files as sequential checklists. Full renders on those clients remain unverified.
+
+## Manual setup for Claude Code
 
 Step-by-step guide for beginners (Windows): [README.id.md](README.id.md) (Indonesian).
 
@@ -75,7 +89,7 @@ Step-by-step guide for beginners (Windows): [README.id.md](README.id.md) (Indone
 
 ### macOS
 
-> Tested on macOS (Apple Silicon / M1 Pro, arm64) across `cartoon-3d-short`, `captions`, `minecraft-story` and `engines/minecraft`. Linux is not tested yet — reports welcome in [issue #5](https://github.com/fahniazz/claude-shorts-skills/issues/5).
+> Tested on macOS (Apple Silicon / M1 Pro, arm64) across `cartoon-3d-short`, `captions`, `minecraft-story` and `engines/minecraft`. Linux is not tested yet — reports welcome in [issue #5](https://github.com/fahniazz/shorts-studio-skills/issues/5).
 
 In Terminal:
 
@@ -89,8 +103,8 @@ pip3 install pillow numpy
 curl -fsSL https://claude.ai/install.sh | bash
 
 # 3. + 4. Get the skills and copy them into Claude's folder
-git clone https://github.com/fahniazz/claude-shorts-skills
-mkdir -p ~/.claude/skills && cp -r claude-shorts-skills/skills/* ~/.claude/skills/
+git clone https://github.com/fahniazz/shorts-studio-skills
+mkdir -p ~/.claude/skills && cp -r shorts-studio-skills/skills/* ~/.claude/skills/
 node ~/.claude/skills/minecraft-story/scripts/install.mjs   # only for minecraft-story
 
 # 5. A Remotion project to render in
@@ -109,7 +123,7 @@ claude
 
 ### Linux (not tested yet)
 
-Nobody has rendered a full short on Linux yet, so treat this as a starting point and report what you find in [issue #5](https://github.com/fahniazz/claude-shorts-skills/issues/5).
+Nobody has rendered a full short on Linux yet, so treat this as a starting point and report what you find in [issue #5](https://github.com/fahniazz/shorts-studio-skills/issues/5).
 
 - **Claude Code:** `curl -fsSL https://claude.ai/install.sh | bash`, then the same steps as macOS with `apt` instead of `brew` (e.g. `sudo apt install git python3 python3-pip ffmpeg`, plus Node 20+ from [nodejs.org](https://nodejs.org/)).
 - **Browser:** the render scripts use Google Chrome at `/usr/bin/google-chrome` or `/usr/bin/chromium` when present (or `CHROME_PATH`). Otherwise Remotion downloads its own headless browser, which needs a few system libraries; see Remotion's [Linux dependencies](https://www.remotion.dev/docs/miscellaneous/linux-dependencies).
@@ -138,7 +152,7 @@ Nobody has rendered a full short on Linux yet, so treat this as a starting point
 
 ## Contributing
 
-Pull requests are welcome. Start with a [`good first issue`](https://github.com/fahniazz/claude-shorts-skills/labels/good%20first%20issue) and read [CONTRIBUTING.md](CONTRIBUTING.md).
+Pull requests are welcome. Start with a [`good first issue`](https://github.com/fahniazz/shorts-studio-skills/labels/good%20first%20issue) and read [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Contributors
 

@@ -5,6 +5,8 @@ description: Bikin video cerita Minecraft format "In this world / In this town" 
 
 # Minecraft Story — satu sutradara, storyboard dulu
 
+Lanjutkan dari tahap terakhir yang disetujui dalam STATE.md jika tersedia. Pertahankan naskah dan VO yang sudah dikunci. Gunakan folder output baru untuk setiap render. Pisahkan pembersihan file dari proses render dan batasi perubahan pada proyek yang ditugaskan.
+
 Kamu **SUTRADARA**. Semua keputusan kreatif milikmu: shotlist, storyboard, kamera, transisi, arah suara. Subagent
 hanya mengeksekusi. Hanya ada dua gate: **STORYBOARD** dan **DRAFT**. Di luar itu berhenti hanya untuk hal yang
 memakai uang (kredit ElevenLabs, layanan berbayar) atau kalau engine tidak ada (R0).
@@ -43,7 +45,7 @@ dan disebut ke user dalam satu baris. Sesi berikut membaca SKILL.md + STATE.md, 
 Harus ada: `src/minecraft/` (`McShort.tsx`, `VoxelWorld.tsx`, `McPost.tsx`, `Actors.tsx`, `mobs/`, composition
 `McShort` di `src/Root.tsx`), `scripts/mccheck/` (mcq, gate, sets), `scripts/mcshort/`, tekstur di
 `public/mc-preview/` (dari Minecraft Java milik user), `remotion.config.ts` dengan `setChromiumOpenGlRenderer("angle")`.
-Tidak ada → engine dari repo publik claude-shorts-skills, folder `engines/minecraft/`: salin, `npm install` (versi
+Tidak ada → engine dari repo publik shorts-studio-skills, folder `engines/minecraft/`: salin, `npm install` (versi
 paket jangan di-upgrade), tekstur `python -I tools/mc_extract.py --jar <versions/<ver>/<ver>.jar>`, tes
 `python demo/build_demo.py` + render `McDemo`. User tidak punya `.jar` atau tes gagal → **BERHENTI** dan jelaskan
 (HARD LIMITS 8).

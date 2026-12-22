@@ -32,17 +32,14 @@ zone, and prints the reach (should be about "83.8 % of width, 69.8-74.0 % of hei
 `--max-width 0.68`. A single long word is shrunk to fit. Never deliver with a WARNING: lower `--size`, or raise
 `--y` a little.
 
-## Model (token saving, approved 2026-11-12)
-Run captions on **Haiku 5.5** (remotion-renderer agent with `model: "haiku"`, or a Haiku session): the script does the
-timing, splitting and safe-zone checks and prints them as text. Sonnet only to judge a new caption look; Opus only to
-change `scripts/captions.py` logic.
+Use the scripts in the production project. A copy of the caption renderer is in the cartoon-3d-short skill under `templates/scripts/`. Check frame dimensions and frame rate with ffprobe before rendering.
 
 ## Steps
 1. Word timings: the short's `stories/<slug>/voice/words.json`. It is made by `scripts/words_from_voice.py`
    (faster-whisper aligned to the script's spelling). If it is missing, make it first:
    `python scripts/words_from_voice.py <voice.wav> <SCRIPT.md> <words.json> [en|id]`.
    The times must match the film's audio (the final's voice starts at 0 s).
-2. Test span first (the user wants to SEE a short test before a full render):
+2. Preview a test span unless the user requested a full render directly. For a full render, use the duration from step 4.
    ```
    python scripts/captions.py stories/<slug>/voice/words.json out/<slug>/captions --start 0 --dur 10 \
      --preview "out/<slug>/final/<Title>.mp4" --alpha
@@ -57,7 +54,7 @@ change `scripts/captions.py` logic.
      x=iw*0.84 from y=ih*0.45, y=ih*0.75 to the bottom, the top ih*0.08), `hstack` them into one sheet, and look.
    - Look at one full-res crop for green fringe.
    - Send the user `captions_preview.mp4`, `captions_green.mp4` and the printed caption list.
-4. After the user's OK, render full length with `--dur <film frames / fps>` so the clip has exactly the film's frame
+4. For the approved full render, use the complete film with `--dur <film frames / fps>` so the clip has exactly the film's frame
    count (check with `ffprobe -count_packets`).
 
 ## Knobs (scripts/captions.py)

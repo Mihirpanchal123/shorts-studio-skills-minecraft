@@ -76,8 +76,8 @@ def main():
                     default=Path(os.environ.get("GOLD_REGISTRY", Path.cwd() / "gold" / "published.json")),
                     help="registry JSON (default: $GOLD_REGISTRY or ./gold/published.json)")
     ap.add_argument("--skills-dir", type=Path,
-                    default=Path(os.environ.get("CLAUDE_SKILLS_DIR", Path.home() / ".claude" / "skills")),
-                    help="folder holding the skills (default: $CLAUDE_SKILLS_DIR or ~/.claude/skills)")
+                    default=Path(os.environ.get("CLAUDE_SKILLS_DIR", Path(__file__).resolve().parents[2])),
+                    help="folder holding the skills (default: $CLAUDE_SKILLS_DIR or the installed skills directory)")
     ap.add_argument("--date", type=date.fromisoformat, default=date.today(), help="today, YYYY-MM-DD")
     sub = ap.add_subparsers(dest="cmd")
     r = sub.add_parser("register", help="register an upload")

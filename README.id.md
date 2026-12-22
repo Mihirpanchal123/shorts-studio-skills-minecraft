@@ -1,14 +1,14 @@
-# Claude Shorts Skills (Bahasa Indonesia)
+# Shorts Studio Skills (Bahasa Indonesia)
 
 [English](README.md) · **Bahasa Indonesia**
 
-Empat *skill* [Claude Code](https://claude.com/claude-code) untuk bikin video pendek vertikal (YouTube Shorts, TikTok, Reels) langsung di PC sendiri:
+Empat *skill* untuk Claude Code, OpenAI Codex, dan Google Gemini CLI untuk bikin video pendek vertikal (YouTube Shorts, TikTok, Reels) langsung di PC sendiri:
 
 | Skill | Gunanya |
 |---|---|
 | [`cartoon-3d-short`](skills/cartoon-3d-short) | Video cerita kartun 55–70 detik: karakter 2D di dunia 3D. Dari naskah, voice-over, kamera, akting, suara, sampai render final. |
 | [`captions`](skills/captions) | Caption yang pas dengan suara narasi, sebagai klip green screen terpisah untuk After Effects / CapCut. |
-| [`minecraft-shorts`](skills/minecraft-shorts) | Naskah short Minecraft (Inggris & Indonesia) dengan tiga formula ("Apa jadinya kalau...?", "cara kamu menemukan X" dan "cara menghentikan X"), agent pencari ide dan kritikus naskah, cek fakta lewat Google Gemini, dan evaluasi performa 7 hari. Mode in-game (Claude merekam footage dengan bot + Flashback) butuh toolkit terpisah yang tidak ada di repo ini. |
+| [`minecraft-shorts`](skills/minecraft-shorts) | Naskah short Minecraft (Inggris & Indonesia) dengan lima format ("Apa jadinya kalau...?", "cara kamu menemukan X" "cara menghentikan X", penjelasan mekanik, dan ulasan mod), agent pencari ide dan kritikus naskah, cek fakta lewat Google Gemini, dan evaluasi performa 7 hari. Mode in-game (Claude merekam footage dengan bot + Flashback) butuh toolkit terpisah yang tidak ada di repo ini. |
 | [`minecraft-story`](skills/minecraft-story) | Video cerita Minecraft 2:15 "In this world / In this town", dibangun lewat kode dan beberapa agent sekaligus. |
 
 Repo ini juga berisi [**engine Minecraft**](engines/minecraft) yang dipakai video-video Minecraft itu (renderer three.js di Remotion). Engine-nya **tanpa tekstur Minecraft**: kamu ekstrak sendiri dari Minecraft Java milikmu (`python -I tools/mc_extract.py --jar <file .jar>`), dan teksturnya tetap di PC-mu. Cara pakainya ada di [README engine](engines/minecraft/README.md).
@@ -53,13 +53,27 @@ Semua frame di-*render* di PC rumahan dengan three.js di dalam Remotion; tanpa A
 | [RubyBlocked](https://www.youtube.com/@RubyBlocked) (Inggris, Minecraft) | [In This Town, Babies Are Mined, Not Born](https://www.youtube.com/shorts/eViAtHJ07Bk) · [In This Town, Forgotten Blocks Vanish](https://www.youtube.com/shorts/eRC9rXeqTPQ) (`minecraft-story`) · [How You Invented the Cobblestone Generator](https://www.youtube.com/shorts/pE9Wfs5ZrcA) · [How You Invented the Mob Farm](https://www.youtube.com/shorts/CXSxaww4vPU) |
 | [iFanz](https://www.youtube.com/@iFanzYT) (Indonesia, Minecraft) | [Upgrade Rumah Minecraft Sampai Kebablasan](https://www.youtube.com/shorts/ZavYvrUcA8Q) · [JATUH 1000 Block di minecraft TANPA WATER BUCKET](https://www.youtube.com/shorts/XpcNSQ6TjC8) · [Bagaimana Kamu Menemukan Mob Farm di Minecraft](https://www.youtube.com/shorts/8Be9LLauxv8) · [Cara Menghentikan Petir di minecraft](https://www.youtube.com/shorts/d7sj_vHCgCc) |
 
+## Instalasi cepat
+
+Siapkan Git dan Node.js 20+ lalu jalankan di terminal.
+
+```sh
+git clone https://github.com/fahniazz/shorts-studio-skills.git
+cd shorts-studio-skills
+node install.mjs shared
+```
+
+Opsi `shared` memasang empat skill untuk [Codex](https://developers.openai.com/codex/skills/) dan [Gemini CLI](https://geminicli.com/docs/cli/skills/) sekaligus di `~/.agents/skills`. Untuk [Claude Code](https://code.claude.com/docs/en/skills), ganti perintah terakhir dengan `node install.mjs claude` (`~/.claude/skills`). Jika folder tujuan sudah ada, pemasangan berhenti sebelum menyalin. Cadangkan dan pindahkan salinan lama terlebih dahulu, termasuk duplikat di lokasi pencarian lain.
+
+Buka sesi baru dan coba *“Pakai minecraft-shorts untuk menyusun kerangka video redstone 30 detik. Naskah saja.”* Pastikan aplikasi membaca skill tersebut. Untuk render, siapkan juga alat di bawah. Installer hanya menyalin skill. Agent dan hook khusus Claude perlu dipasang terpisah. Di Codex dan Gemini CLI, gunakan file peran sebagai daftar tugas berurutan. Render penuh di kedua aplikasi ini belum teruji.
+
 ## Yang perlu disiapkan
 
 - PC/laptop (Windows 10/11, macOS, atau Linux). Skill ini dibuat dan dites di **Windows 11**.
-- Langganan Claude yang bisa memakai Claude Code (Pro atau di atasnya).
+- Akses ke salah satu aplikasi di atas. Petunjuk terperinci di bawah khusus Claude Code.
 - Ruang disk kosong beberapa GB untuk Node, Remotion dan hasil render.
 
-## Cara pasang (langkah demi langkah)
+## Cara pasang manual untuk Claude Code
 
 Semua perintah di bawah diketik di **PowerShell** (Windows: tekan Start, ketik `PowerShell`, Enter). Pengguna Mac: lihat [Cara pasang di macOS](#cara-pasang-di-macos).
 
@@ -85,20 +99,20 @@ Tutup PowerShell lalu buka lagi, jalankan `claude` sekali, lalu login dengan aku
 ### 3. Ambil repo ini
 
 ```powershell
-git clone https://github.com/fahniazz/claude-shorts-skills
+git clone https://github.com/fahniazz/shorts-studio-skills
 ```
 
 ### 4. Salin skill ke folder Claude
 
 ```powershell
 New-Item -ItemType Directory -Force "$HOME\.claude\skills"
-Copy-Item -Recurse -Force claude-shorts-skills\skills\* "$HOME\.claude\skills\"
+Copy-Item -Recurse -Force shorts-studio-skills\skills\* "$HOME\.claude\skills\"
 ```
 
 macOS / Linux:
 
 ```bash
-mkdir -p ~/.claude/skills && cp -r claude-shorts-skills/skills/* ~/.claude/skills/
+mkdir -p ~/.claude/skills && cp -r shorts-studio-skills/skills/* ~/.claude/skills/
 ```
 
 Kalau memakai `minecraft-story`, pasang juga agent-nya:
@@ -111,7 +125,7 @@ Kalau memakai `minecraft-shorts`, salin agent-nya:
 
 ```powershell
 New-Item -ItemType Directory -Force "$HOME\.claude\agents" | Out-Null
-Copy-Item claude-shorts-skills\skills\minecraft-shorts\agents\*.md "$HOME\.claude\agents\"
+Copy-Item shorts-studio-skills\skills\minecraft-shorts\agents\*.md "$HOME\.claude\agents\"
 ```
 
 ### 5. Siapkan project Remotion
@@ -138,7 +152,7 @@ Ketik `/` untuk melihat daftar skill (misalnya `/cartoon-3d-short`), atau langsu
 
 ## Cara pasang di macOS
 
-> Sudah dites di macOS (Apple Silicon / M1 Pro, arm64) untuk `cartoon-3d-short`, `captions`, `minecraft-story`, dan `engines/minecraft`. Kalau ada yang error di Mac lain atau Linux, laporkan di [issue #5](https://github.com/fahniazz/claude-shorts-skills/issues/5) 🙏
+> Sudah dites di macOS (Apple Silicon / M1 Pro, arm64) untuk `cartoon-3d-short`, `captions`, `minecraft-story`, dan `engines/minecraft`. Kalau ada yang error di Mac lain atau Linux, laporkan di [issue #5](https://github.com/fahniazz/shorts-studio-skills/issues/5) 🙏
 
 Buka **Terminal** (tekan `Cmd + Spasi`, ketik `Terminal`, Enter), lalu jalankan:
 
@@ -159,8 +173,8 @@ curl -fsSL https://claude.ai/install.sh | bash
 **3. Ambil repo ini dan salin skill ke folder Claude**
 
 ```bash
-git clone https://github.com/fahniazz/claude-shorts-skills
-mkdir -p ~/.claude/skills && cp -r claude-shorts-skills/skills/* ~/.claude/skills/
+git clone https://github.com/fahniazz/shorts-studio-skills
+mkdir -p ~/.claude/skills && cp -r shorts-studio-skills/skills/* ~/.claude/skills/
 ```
 
 Kalau memakai `minecraft-story`:
@@ -172,7 +186,7 @@ node ~/.claude/skills/minecraft-story/scripts/install.mjs
 Kalau memakai `minecraft-shorts`:
 
 ```bash
-mkdir -p ~/.claude/agents && cp claude-shorts-skills/skills/minecraft-shorts/agents/*.md ~/.claude/agents/
+mkdir -p ~/.claude/agents && cp shorts-studio-skills/skills/minecraft-shorts/agents/*.md ~/.claude/agents/
 ```
 
 **4. Siapkan project Remotion, lalu pakai**
@@ -193,7 +207,7 @@ claude
 
 ## Linux (belum dites)
 
-Belum ada yang me-render short penuh di Linux, jadi anggap ini titik awal dan laporkan hasilnya di [issue #5](https://github.com/fahniazz/claude-shorts-skills/issues/5) 🙏
+Belum ada yang me-render short penuh di Linux, jadi anggap ini titik awal dan laporkan hasilnya di [issue #5](https://github.com/fahniazz/shorts-studio-skills/issues/5) 🙏
 
 - **Claude Code:** `curl -fsSL https://claude.ai/install.sh | bash`, lalu langkahnya sama seperti macOS, tapi pakai `apt` (contoh: `sudo apt install git python3 python3-pip ffmpeg`, plus Node 20+ dari [nodejs.org](https://nodejs.org/)).
 - **Browser:** script render otomatis memakai Google Chrome di `/usr/bin/google-chrome` atau `/usr/bin/chromium` kalau ada (atau isi `CHROME_PATH`). Kalau tidak ada, Remotion mengunduh browser sendiri yang butuh beberapa library sistem, lihat [Linux dependencies](https://www.remotion.dev/docs/miscellaneous/linux-dependencies).
@@ -204,7 +218,7 @@ Belum ada yang me-render short penuh di Linux, jadi anggap ini titik awal dan la
 - `winget` / `node` / `git` / `claude` tidak dikenal → tutup dan buka lagi PowerShell, atau restart PC.
 - Dulu pasang Claude Code lewat `npm install -g @anthropic-ai/claude-code` lalu error? Pakai installer `irm https://claude.ai/install.ps1 | iex` di atas saja.
 - Skill tidak muncul → pastikan foldernya ada di `C:\Users\<nama>\.claude\skills\`, lalu mulai sesi `claude` baru.
-- Masih error? Laporkan di tab [**Issues**](https://github.com/fahniazz/claude-shorts-skills/issues): tulis OS, perintah yang dijalankan, dan pesan error lengkapnya.
+- Masih error? Laporkan di tab [**Issues**](https://github.com/fahniazz/shorts-studio-skills/issues): tulis OS, perintah yang dijalankan, dan pesan error lengkapnya.
 
 ## Terima kasih, kontributor 🙌
 
@@ -218,6 +232,6 @@ Belum ada yang me-render short penuh di Linux, jadi anggap ini titik awal dan la
 
 ## Suka? Kasih ⭐
 
-Login ke GitHub, buka [halaman repo ini](https://github.com/fahniazz/claude-shorts-skills), lalu klik tombol **⭐ Star** di kanan atas. Itu sangat membantu project ini 🙏
+Login ke GitHub, buka [halaman repo ini](https://github.com/fahniazz/shorts-studio-skills), lalu klik tombol **⭐ Star** di kanan atas. Itu sangat membantu project ini 🙏
 
 Mau ikut mengembangkan? Baca [CONTRIBUTING.md](CONTRIBUTING.md) (bahasa Inggris). Lisensi: [MIT](LICENSE).

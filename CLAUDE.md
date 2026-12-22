@@ -1,6 +1,6 @@
-# claude-shorts-skills
+# shorts-studio-skills
 
-Public MIT repo of Claude Code skills for vertical shorts. People install them by copying `skills/*` into `~/.claude/skills/`.
+Public MIT repo of agent skills for Claude Code, Codex and Gemini CLI for vertical shorts. People install them by copying `skills/*` into `~/.claude/skills/`.
 
 - `skills/<name>/`: one folder per skill (`SKILL.md` + references, agents, scripts, templates). These are the public copies of the maintainer's `~/.claude/skills/`.
 - `engines/minecraft/`: the voxel renderer (Remotion + three.js + R3F, TypeScript, Node 24) and its Python tools (`scripts/mcshort`, `mccheck`, `mcsound`).

@@ -47,7 +47,7 @@
 
 # Perubahan 2026-11-26 (2): engine Minecraft ikut di repo publik
 
-- Engine render jalur R sekarang ada di repo claude-shorts-skills, folder `engines/minecraft/`: renderer (`src/minecraft/`), validator + stager set voxel (`npm run mc`), `scripts/mccheck`, ekstraktor tekstur, dan demo. **Tanpa tekstur Mojang**: user mengekstrak sendiri dari `.jar` Minecraft Java miliknya.
+- Engine render jalur R sekarang ada di repo shorts-studio-skills, folder `engines/minecraft/`: renderer (`src/minecraft/`), validator + stager set voxel (`npm run mc`), `scripts/mccheck`, ekstraktor tekstur, dan demo. **Tanpa tekstur Mojang**: user mengekstrak sendiri dari `.jar` Minecraft Java miliknya.
 - R0: kalau engine tidak ada di project, salin dari `engines/minecraft/`, ekstrak tekstur, render demo. Berhenti dan tawarkan P1 hanya kalau user tidak punya Minecraft Java atau tes engine gagal.
 - Diuji di salinan bersih: `npm install`, ekstrak dari jar 1.21.5, demo, gate 0 FAIL, plant test lolos, render mp4 1080×1920 210 frame dalam 15 s.
 

@@ -4,14 +4,14 @@ Thanks for helping! Bug reports, docs fixes, new looks and story formulas are al
 
 ## Good places to start
 
-- Issues labelled [`good first issue`](https://github.com/fahniazz/claude-shorts-skills/labels/good%20first%20issue) are small and self-contained.
+- Issues labelled [`good first issue`](https://github.com/fahniazz/shorts-studio-skills/labels/good%20first%20issue) are small and self-contained.
 - Running the skills on macOS or Linux and reporting what breaks is very useful: they were built on Windows 11.
 
 ## Setup
 
 1. Fork and clone the repo.
 2. Install Node 20+, Python 3.10+ and ffmpeg. The video skills also need [Remotion](https://www.remotion.dev/) with `@remotion/three` in the project where you render.
-3. Copy the skill you are changing into `~/.claude/skills/` (see the README *Install* section) and try it in Claude Code.
+3. Test your changes in Claude Code, Codex or Gemini CLI using the README quick install instructions in an isolated account. Include the client and version in your report.
 
 ## Before you open a pull request
 
