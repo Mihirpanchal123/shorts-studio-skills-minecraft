@@ -71,7 +71,7 @@ node install.mjs shared
 
 Use `shared` for [Codex](https://developers.openai.com/codex/skills/) and [Gemini CLI](https://geminicli.com/docs/cli/skills/) together (`~/.agents/skills`), or run `node install.mjs claude` for [Claude Code](https://code.claude.com/docs/en/skills) (`~/.claude/skills`). The installer stops before copying if a target already exists. Back up and move existing copies first, including any duplicate skills in other search paths.
 
-Start a new session and ask *“Use minecraft-shorts to outline a 30-second redstone explainer. Script only.”* Check that it reads the skill. Video production also needs the tools listed below. The installer copies skills only. Claude-specific agents and hooks require separate setup. For Codex and Gemini CLI, use the role files as sequential checklists. Full renders on those clients remain unverified.
+Start a new session and ask *“Use minecraft-shorts to outline a 30-second redstone explainer. Script only.”* Check that it reads the skill. Video production also needs the tools listed below. The installer copies skills only. Claude-specific agents and hooks require separate setup. For Codex and Gemini CLI, use the role files as sequential checklists. Codex completed the [six-second render test](engines/minecraft/README.md#asset-free-render-test) on Windows. Gemini CLI 0.74.1 discovered all four skills. Its model-driven render remains unverified because the individual Code Assist login was rejected. Check [Gemini CLI authentication](https://geminicli.com/docs/get-started/authentication/) before starting.
 
 ## Manual setup for Claude Code
 

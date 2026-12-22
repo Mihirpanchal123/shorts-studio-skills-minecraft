@@ -10,6 +10,20 @@ your PC (`mc-assets/` and `public/mc-preview/` are git-ignored). Don't commit or
 
 ![demo frames: a wide shot of the hero walking to the cottage, then an over-the-shoulder talk with the villager](docs/demo-board.jpg)
 
+## Asset-free render test
+
+Run from `engines/minecraft` in a full clone. This test needs Node 24+, Python 3.10+, Pillow, and FFmpeg with ffprobe on PATH. It uses a procedural lighthouse, generated tones and timed Indonesian captions. No game installation, voice service or model API is required.
+
+```sh
+npm ci --ignore-scripts --no-audit --no-fund
+python -m pip install Pillow
+python demo/render_test.py
+```
+
+To use an existing browser, append `--browser "C:/Program Files/Google/Chrome/Application/chrome.exe"` or your local Chrome path. To repeat the test, choose a fresh folder with `--output out/beacon-2`. To test an installed skill, pass `--captions "~/.agents/skills/cartoon-3d-short/templates/scripts/captions.py"`.
+
+Watch `out/beacon/captions_preview.mp4`. The test decodes all three MP4 files and checks for 180 frames at 720 × 1280, 30 fps, with audio on the film and preview. It renders a PNG sequence before system FFmpeg encoding to avoid a bundled encoder crash observed in a Windows sandbox. This checks the Remotion WebGL and caption pipeline independently of the Minecraft demo below.
+
 ## What you need
 
 - **Minecraft Java Edition** installed, with the version you want launched at least once so its client `.jar` exists.

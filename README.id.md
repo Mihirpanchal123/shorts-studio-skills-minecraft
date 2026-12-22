@@ -8,7 +8,7 @@ Empat *skill* untuk Claude Code, OpenAI Codex, dan Google Gemini CLI untuk bikin
 |---|---|
 | [`cartoon-3d-short`](skills/cartoon-3d-short) | Video cerita kartun 55–70 detik: karakter 2D di dunia 3D. Dari naskah, voice-over, kamera, akting, suara, sampai render final. |
 | [`captions`](skills/captions) | Caption yang pas dengan suara narasi, sebagai klip green screen terpisah untuk After Effects / CapCut. |
-| [`minecraft-shorts`](skills/minecraft-shorts) | Naskah short Minecraft (Inggris & Indonesia) dengan lima format ("Apa jadinya kalau...?", "cara kamu menemukan X" "cara menghentikan X", penjelasan mekanik, dan ulasan mod), agent pencari ide dan kritikus naskah, cek fakta lewat Google Gemini, dan evaluasi performa 7 hari. Mode in-game (Claude merekam footage dengan bot + Flashback) butuh toolkit terpisah yang tidak ada di repo ini. |
+| [`minecraft-shorts`](skills/minecraft-shorts) | Naskah short Minecraft (Inggris & Indonesia) dengan lima format ("Apa jadinya kalau...?", "cara kamu menemukan X", "cara menghentikan X", penjelasan mekanik, dan ulasan mod), agent pencari ide dan kritikus naskah, cek fakta lewat Google Gemini, dan evaluasi performa 7 hari. Mode in-game (Claude merekam footage dengan bot + Flashback) butuh toolkit terpisah yang tidak ada di repo ini. |
 | [`minecraft-story`](skills/minecraft-story) | Video cerita Minecraft 2:15 "In this world / In this town", dibangun lewat kode dan beberapa agent sekaligus. |
 
 Repo ini juga berisi [**engine Minecraft**](engines/minecraft) yang dipakai video-video Minecraft itu (renderer three.js di Remotion). Engine-nya **tanpa tekstur Minecraft**: kamu ekstrak sendiri dari Minecraft Java milikmu (`python -I tools/mc_extract.py --jar <file .jar>`), dan teksturnya tetap di PC-mu. Cara pakainya ada di [README engine](engines/minecraft/README.md).
@@ -65,7 +65,7 @@ node install.mjs shared
 
 Opsi `shared` memasang empat skill untuk [Codex](https://developers.openai.com/codex/skills/) dan [Gemini CLI](https://geminicli.com/docs/cli/skills/) sekaligus di `~/.agents/skills`. Untuk [Claude Code](https://code.claude.com/docs/en/skills), ganti perintah terakhir dengan `node install.mjs claude` (`~/.claude/skills`). Jika folder tujuan sudah ada, pemasangan berhenti sebelum menyalin. Cadangkan dan pindahkan salinan lama terlebih dahulu, termasuk duplikat di lokasi pencarian lain.
 
-Buka sesi baru dan coba *“Pakai minecraft-shorts untuk menyusun kerangka video redstone 30 detik. Naskah saja.”* Pastikan aplikasi membaca skill tersebut. Untuk render, siapkan juga alat di bawah. Installer hanya menyalin skill. Agent dan hook khusus Claude perlu dipasang terpisah. Di Codex dan Gemini CLI, gunakan file peran sebagai daftar tugas berurutan. Render penuh di kedua aplikasi ini belum teruji.
+Buka sesi baru dan coba *“Pakai minecraft-shorts untuk menyusun kerangka video redstone 30 detik. Naskah saja.”* Pastikan aplikasi membaca skill tersebut. Untuk render, siapkan juga alat di bawah. Installer hanya menyalin skill. Agent dan hook khusus Claude perlu dipasang terpisah. Di Codex dan Gemini CLI, gunakan file peran sebagai daftar tugas berurutan. Codex berhasil menyelesaikan [uji render enam detik](engines/minecraft/README.md#asset-free-render-test) di Windows. Gemini CLI 0.74.1 mendeteksi keempat skill. Uji render melalui model Gemini belum selesai karena akses Code Assist individu ditolak. Lihat [panduan autentikasi Gemini CLI](https://geminicli.com/docs/get-started/authentication/).
 
 ## Yang perlu disiapkan
 

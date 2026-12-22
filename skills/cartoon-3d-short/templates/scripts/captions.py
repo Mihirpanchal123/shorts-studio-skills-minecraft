@@ -193,7 +193,10 @@ for f in range(f_start, f_end):
     procs[0].stdin.write(g.tobytes())
     if a.alpha: procs[1].stdin.write(lay.tobytes())
 for p in procs:
-    p.stdin.close(); p.wait()
+    p.stdin.close()
+statuses = [p.wait() for p in procs]
+if any(statuses):
+    sys.exit(f"Caption encoding failed (ffmpeg exit codes: {statuses})")
 
 shown = [c for c in out if c["f1"] > f_start and c["f0"] < f_end]
 print(f"{len(out)} chunks total, {len(shown)} in {a.start:.2f}-{end_t:.2f} s -> {green_path}")
