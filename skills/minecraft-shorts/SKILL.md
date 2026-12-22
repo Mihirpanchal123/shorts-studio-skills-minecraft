@@ -23,6 +23,10 @@ If unsure, offer one idea of each. For an explainer or mod review, use the selec
 
 The picture rules in each formula file (literal picture per word, one set that grows, top-down + arrow) hold in both modes.
 
+## Visual clarity for tutorials and builds
+For every explainer and any build that teaches a mechanism, read [Visual storytelling](references/visual-storytelling.md) before planning shots and again at review. Pair every narrated action with visible evidence. Check the sequence muted, from the first failure through the verified result.
+Use the project’s language-to-skin mapping when provided. Export separate picture passes when the skin differs by language.
+
 ## Pace (one table; formula files and the critic use these numbers)
 | Formula | Words/s | 30-40 s version | 55-65 s version | Cuts |
 |---|---|---|---|---|
@@ -52,7 +56,7 @@ script itself keeps curiosity going (every fix → a new "But/Except", false rel
 a running gag).
 
 ## Two languages: every short in English AND Indonesian (user decision 2026-11-12)
-- **One picture edit, two voice-overs.** Record and cut once, timed to the EN VO, then fit the ID VO to the same beats.
+- **When both versions use the same skin and visuals, share one picture edit.** Record and cut once, timed to the EN VO, then fit the ID VO to the same beats.
 - Keep ID at **≤ ~1.3× the EN syllables per beat** (`scripts/syllables.py`), then read both aloud.
 - ID register: casual gamer Indonesian (kamu, nggak, bikin, ngejar). Keep the community's English game terms
   (spawning floor, mob farm, XP, creeper, villager); don't translate them.

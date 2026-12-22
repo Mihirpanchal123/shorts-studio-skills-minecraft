@@ -32,6 +32,8 @@ then show the user the gaps). Then the user reads it: their edits win.
 `audio/vo.wav` + `audio/words.json`. The VO clock is the master clock from here on. (User records the VO themselves?
 Same files, from their wav.)
 
+For tutorials and builds, apply [Visual storytelling](visual-storytelling.md) at S4 through final delivery. Add starting state, visible action, outcome and evidence to each card. Check the board with the user before the full take when requested. Verify the chosen skin, UI readability and camera continuity in preview. Review the draft muted before the sound pass and repeat on the final export.
+
 **S4 shot plan.** `SHOTPLAN.md` from the template, one row per line: word (time from words.json) → picture → take
 beat (`at(s)`) → camera preset + numbers → fx → sound. Rules: the picture on each word shows what is said; cut every
 1.5-2.5 s; size contrast between neighbours (wide ↔ close); one "hero" camera move per 10 s; no shot still > 1.5 s.
