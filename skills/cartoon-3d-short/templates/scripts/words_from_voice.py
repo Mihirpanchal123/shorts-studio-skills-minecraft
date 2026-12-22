@@ -3,7 +3,7 @@
 # the narration column in SCRIPT.md is aligned to the recognised words (difflib), so words.json always carries the
 # script's own spelling. Script words the recogniser missed get times interpolated between their aligned neighbours.
 # Output: [{"w": word, "s": start_s, "e": end_s, "beat": n}], plus <out>_raw.json with the untouched recognition.
-import argparse, difflib, json, os, re
+import argparse, difflib, json, os, re, subprocess
 
 ap = argparse.ArgumentParser(
     description="Extract word timings from a voice-over with faster-whisper and align them to the narration column "
@@ -28,10 +28,26 @@ for line in open(script, encoding="utf-8"):
     if m:
         words += [{"w": w, "beat": int(m.group(1))} for w in m.group(2).split()]
 
+if not words:
+    ap.error("No narration found. Expected numbered | # | Beat | Narasi | rows in SCRIPT.md")
 model = WhisperModel("small", device="cpu", compute_type="int8")
-segs, _ = model.transcribe(wav, language=lang, word_timestamps=True, vad_filter=True, condition_on_previous_text=False)
+# Supply a short spelling hint for proper nouns and Indonesian words.
+options = dict(language=lang, initial_prompt=" ".join(w["w"] for w in words[:80]),
+               word_timestamps=True, vad_filter=True, condition_on_previous_text=False)
+try:
+    segs, _ = model.transcribe(wav, **options)
+except TypeError as exc:
+    # Older PyAV releases cannot accept faster-whisper's metadata_errors argument.
+    if "unexpected keyword argument 'metadata_errors'" not in str(exc):
+        raise
+    import numpy as np
+    pcm = subprocess.check_output(["ffmpeg", "-v", "error", "-i", wav, "-ac", "1",
+                                   "-ar", "16000", "-f", "f32le", "-"])
+    segs, _ = model.transcribe(np.frombuffer(pcm, dtype="<f4").copy(), **options)
 rec = [{"w": x.word.strip(), "s": round(x.start, 3), "e": round(x.end, 3)} for s in segs for x in s.words]
-json.dump(rec, open(out.replace(".json", "_raw.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+if not rec:
+    ap.error("No speech detected in the supplied audio")
+json.dump(rec, open(os.path.splitext(out)[0] + "_raw.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
 sm = difflib.SequenceMatcher(a=[norm(w["w"]) for w in words], b=[norm(r["w"]) for r in rec], autojunk=False)
 for i, j, n in sm.get_matching_blocks():

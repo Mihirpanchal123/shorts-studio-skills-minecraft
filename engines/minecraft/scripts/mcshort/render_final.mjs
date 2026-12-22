@@ -8,11 +8,15 @@
 // (default out/<slug>/final/stems/mix.wav, else the project voice) -> out/<slug>/final/<Upload Title>.mp4.
 // Run it with Bash run_in_background. One render command at a time on the shared GPU.
 import path from "node:path";
+import { tmpdir } from "node:os";
 import fs from "node:fs";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 // REMOTION_TMP: optional temp folder for the bundle copies (~300 MB each), e.g. on a drive with more room
-const TMP = process.env.REMOTION_TMP;
+// The programmatic bundler does not load remotion.config.ts. Webpack rejects "!" in TEMP.
+const TMP = process.env.REMOTION_TMP || (tmpdir().includes("!")
+  ? path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../out/.tmp")
+  : undefined);
 if (TMP) { fs.mkdirSync(TMP, { recursive: true }); process.env.TEMP = process.env.TMP = process.env.TMPDIR = TMP; }
 const { bundle } = await import("../lib/bundle.mjs");
 const { renderMedia, selectComposition } = await import("@remotion/renderer");
@@ -110,4 +114,5 @@ if (!fs.existsSync(mix) && !args.includes("--audio")) log(`WARN no stems/mix.wav
 const final = path.join(FINAL, `${safe}.mp4`);
 execFileSync("ffmpeg", ["-y", "-v", "error", "-i", video, "-i", audio, "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-af", "apad", "-c:a", "aac", "-b:a", "320k", "-shortest", final]);
 const n = frameCount(final);
-log(`final ${final} ${n} f (${n === END ? "matches" : "MISMATCH vs " + END} the composition)`);
+if (n !== END) throw new Error(`Expected ${END} frames in ${final}, found ${n}`);
+log(`final ${final} ${n} f (matches the composition)`);
