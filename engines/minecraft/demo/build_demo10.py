@@ -13,6 +13,7 @@ Writes (git-ignored, they hold textures from your own game):
   public/mc-preview/demo10/short/       plan.json + direction.json + silent voice.wav
 Needs your manifest first:  python -I tools/mc_extract.py --jar <your Minecraft client .jar>
 """
+import argparse
 import json
 import subprocess
 import sys
@@ -74,6 +75,7 @@ def short():
 
 
 def main():
+    argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter).parse_args()
     r = subprocess.run([sys.executable, "scripts/mc_fx_textures.py"], cwd=ROOT)
     if r.returncode:
         raise SystemExit("mc_fx_textures.py failed (is the manifest there? see the README)")
